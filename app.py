@@ -13,65 +13,56 @@ from generate_data import CITIES, main as make_data
 
 st.set_page_config(page_title="Traffic Prediction - Street Coders", page_icon="🚦", layout="wide")
 
-# ---------- AI THEME (colorful) ----------
+# ---------- AI THEME (colorful, light = sab kuch saaf dikhega) ----------
 st.markdown("""
 <style>
 .stApp {
-    background: radial-gradient(circle at 15% 10%, #1b2a6b 0%, transparent 40%),
-                radial-gradient(circle at 85% 20%, #5b1a7a 0%, transparent 40%),
-                radial-gradient(circle at 50% 100%, #0a4a6e 0%, transparent 45%),
-                #0b1026;
+    background: radial-gradient(circle at 10% 5%, #c7d2fe 0%, transparent 40%),
+                radial-gradient(circle at 90% 15%, #fbcfe8 0%, transparent 40%),
+                radial-gradient(circle at 50% 100%, #a5f3fc 0%, transparent 45%),
+                #f5f3ff;
     background-attachment: fixed;
 }
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #151b3d 0%, #2a1458 100%);
-    border-right: 1px solid rgba(0,229,255,0.35);
-}
-h1, h2, h3 {
-    background: linear-gradient(90deg, #00e5ff, #a855f7, #ff4ecd);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    font-weight: 800 !important;
-}
-[data-testid="stMetric"] {
-    background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(168,85,247,0.18));
-    border: 1px solid rgba(0,229,255,0.45);
-    border-radius: 16px; padding: 16px;
-    box-shadow: 0 0 18px rgba(0,229,255,0.25);
-}
-.stButton > button, .stDownloadButton > button {
-    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd);
-    color: white; border: none; border-radius: 12px; font-weight: 700;
-    padding: 0.5rem 1.4rem; box-shadow: 0 0 16px rgba(123,47,247,0.6);
-    transition: transform .15s;
-}
-.stButton > button:hover { transform: scale(1.05); color: white; }
-[data-testid="stChatMessage"] {
-    background: rgba(21,27,61,0.8); border: 1px solid rgba(168,85,247,0.4);
-    border-radius: 14px;
-}
+[data-testid="stHeader"] { background: transparent; }
+.stApp, .stApp p, .stApp label, .stApp li,
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] p { color: #1e1b4b; }
+
+/* Sidebar */
+[data-testid="stSidebar"] { background: linear-gradient(180deg, #4338ca 0%, #7c3aed 55%, #db2777 100%); }
+[data-testid="stSidebar"] * { color: #ffffff !important; }
+.side-card { background: rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
+
+/* Headings */
+h1, h2, h3 { color: #3730a3 !important; font-weight: 800 !important; }
+
+/* Hero banner */
 .hero {
     padding: 28px 32px; border-radius: 20px; margin-bottom: 18px;
-    background: linear-gradient(120deg, rgba(0,198,255,0.25), rgba(123,47,247,0.3), rgba(255,78,205,0.25));
-    border: 1px solid rgba(0,229,255,0.5); box-shadow: 0 0 30px rgba(123,47,247,0.4);
+    background: linear-gradient(120deg, #06b6d4, #7c3aed, #ec4899);
+    box-shadow: 0 8px 28px rgba(124,58,237,0.35);
 }
-.hero h1 { margin: 0; font-size: 2.4rem; }
-.hero p { margin: 6px 0 0; color: #c9d6ff; font-size: 1.05rem; }
+.hero h1 { margin: 0; font-size: 2.2rem; color: #ffffff !important; -webkit-text-fill-color: #ffffff; }
+.hero p { margin: 6px 0 0; color: #ffffff !important; font-size: 1.05rem; }
 
-/* ---- text hamesha saaf dikhe (config.toml na bhi ho) ---- */
-.stApp, .stApp p, .stApp label, .stApp li, .stApp span, .stApp div,
-[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] p,
-[data-testid="stMetricValue"], [data-testid="stMetricLabel"], [data-testid="stCaptionContainer"] {
-    color: #eaf0ff;
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: #ffffff; border: 2px solid #a78bfa; border-radius: 16px; padding: 16px;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.20);
 }
-[data-testid="stHeader"] { background: transparent; }
-[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"], input, textarea {
-    background-color: #151b3d !important; color: #eaf0ff !important;
+[data-testid="stMetricValue"] { color: #7c3aed !important; }
+[data-testid="stMetricLabel"] p { color: #475569 !important; }
+
+/* Buttons */
+.stButton > button, .stDownloadButton > button {
+    background: linear-gradient(90deg, #06b6d4, #7c3aed, #ec4899);
+    border: none; border-radius: 12px; font-weight: 700; padding: 0.5rem 1.4rem;
+    box-shadow: 0 4px 14px rgba(124,58,237,0.45);
 }
-[data-baseweb="popover"] ul, [data-baseweb="menu"] { background-color: #151b3d !important; }
-[data-baseweb="popover"] li { color: #eaf0ff !important; }
-[data-testid="stChatInput"] textarea { color: #eaf0ff !important; }
-[data-testid="stDataFrame"] { background: #151b3d; border-radius: 12px; }
-.stButton > button, .stDownloadButton > button, .stButton > button p { color: white !important; }
+.stButton > button, .stButton > button p, .stDownloadButton > button, .stDownloadButton > button p { color: #ffffff !important; }
+.stButton > button:hover { transform: scale(1.05); }
+
+/* Chat */
+[data-testid="stChatMessage"] { background: #ffffff; border: 1px solid #c4b5fd; border-radius: 14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -115,7 +106,7 @@ st.sidebar.title("🚦 Street Coders")
 st.sidebar.caption("Mohit Verma & Saquib Kausar (CSE AI)")
 page = st.sidebar.radio("Menu", ["🏠 Historical Data", "🔮 Traffic Predictor",
                                  "🚨 Emergency Dashboard", "💬 Chatbot"])
-st.sidebar.info(f"Model accuracy (R²): {score:.3f}")
+st.sidebar.markdown(f'<div class="side-card">🤖 Model accuracy (R²): <b>{score:.3f}</b></div>', unsafe_allow_html=True)
 
 # ---------- PAGE 1 ----------
 if page == "🏠 Historical Data":
@@ -172,7 +163,7 @@ elif page == "🚨 Emergency Dashboard":
         rows.append((city, int(v), lvl, col))
     res = pd.DataFrame(rows, columns=["City", "Vehicles/hr", "Level", "col"])
 
-    m = folium.Map(location=[26.8, 80.9], zoom_start=6, tiles="CartoDB dark_matter")
+    m = folium.Map(location=[26.8, 80.9], zoom_start=6, tiles="CartoDB positron")
     for city, v, lvl, col in rows:
         lat, lon, _ = CITIES[city]
         folium.CircleMarker([lat, lon], radius=12, color=col, fill=True, fill_opacity=0.7,

@@ -163,7 +163,11 @@ elif page == "🚨 Emergency Dashboard":
         rows.append((city, int(v), lvl, col))
     res = pd.DataFrame(rows, columns=["City", "Vehicles/hr", "Level", "col"])
 
-    m = folium.Map(location=[26.8, 80.9], zoom_start=6, tiles="CartoDB positron")
+    m = folium.Map(location=[26.8, 80.9], zoom_start=6, tiles=None)
+    folium.TileLayer(
+        tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        attr="&copy; OpenStreetMap contributors", name="OpenStreetMap", max_zoom=19,
+    ).add_to(m)
     for city, v, lvl, col in rows:
         lat, lon, _ = CITIES[city]
         folium.CircleMarker([lat, lon], radius=12, color=col, fill=True, fill_opacity=0.7,

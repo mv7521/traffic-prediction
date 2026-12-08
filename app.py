@@ -56,6 +56,22 @@ h1, h2, h3 {
 }
 .hero h1 { margin: 0; font-size: 2.4rem; }
 .hero p { margin: 6px 0 0; color: #c9d6ff; font-size: 1.05rem; }
+
+/* ---- text hamesha saaf dikhe (config.toml na bhi ho) ---- */
+.stApp, .stApp p, .stApp label, .stApp li, .stApp span, .stApp div,
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] p,
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"], [data-testid="stCaptionContainer"] {
+    color: #eaf0ff;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"], input, textarea {
+    background-color: #151b3d !important; color: #eaf0ff !important;
+}
+[data-baseweb="popover"] ul, [data-baseweb="menu"] { background-color: #151b3d !important; }
+[data-baseweb="popover"] li { color: #eaf0ff !important; }
+[data-testid="stChatInput"] textarea { color: #eaf0ff !important; }
+[data-testid="stDataFrame"] { background: #151b3d; border-radius: 12px; }
+.stButton > button, .stDownloadButton > button, .stButton > button p { color: white !important; }
 </style>
 """, unsafe_allow_html=True)
 

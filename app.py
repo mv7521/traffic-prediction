@@ -13,61 +13,9 @@ from generate_data import CITIES, main as make_data
 
 st.set_page_config(page_title="Traffic Prediction - Street Coders", page_icon="🚦", layout="wide")
 
-# ---------- AI THEME (colorful, light = sab kuch saaf dikhega) ----------
-st.markdown("""
-<style>
-.stApp {
-    background: radial-gradient(circle at 10% 5%, #c7d2fe 0%, transparent 40%),
-                radial-gradient(circle at 90% 15%, #fbcfe8 0%, transparent 40%),
-                radial-gradient(circle at 50% 100%, #a5f3fc 0%, transparent 45%),
-                #f5f3ff;
-    background-attachment: fixed;
-}
-[data-testid="stHeader"] { background: transparent; }
-.stApp, .stApp p, .stApp label, .stApp li,
-[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] p { color: #1e1b4b; }
-
-/* Sidebar */
-[data-testid="stSidebar"] { background: linear-gradient(180deg, #4338ca 0%, #7c3aed 55%, #db2777 100%); }
-[data-testid="stSidebar"] * { color: #ffffff !important; }
-.side-card { background: rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
-
-/* Headings */
-h1, h2, h3 { color: #3730a3 !important; font-weight: 800 !important; }
-
-/* Hero banner */
-.hero {
-    padding: 28px 32px; border-radius: 20px; margin-bottom: 18px;
-    background: linear-gradient(120deg, #06b6d4, #7c3aed, #ec4899);
-    box-shadow: 0 8px 28px rgba(124,58,237,0.35);
-}
-.hero h1 { margin: 0; font-size: 2.2rem; color: #ffffff !important; -webkit-text-fill-color: #ffffff; }
-.hero p { margin: 6px 0 0; color: #ffffff !important; font-size: 1.05rem; }
-
-/* Metric cards */
-[data-testid="stMetric"] {
-    background: #ffffff; border: 2px solid #a78bfa; border-radius: 16px; padding: 16px;
-    box-shadow: 0 6px 18px rgba(124,58,237,0.20);
-}
-[data-testid="stMetricValue"] { color: #7c3aed !important; }
-[data-testid="stMetricLabel"] p { color: #475569 !important; }
-
-/* Buttons */
-.stButton > button, .stDownloadButton > button {
-    background: linear-gradient(90deg, #06b6d4, #7c3aed, #ec4899);
-    border: none; border-radius: 12px; font-weight: 700; padding: 0.5rem 1.4rem;
-    box-shadow: 0 4px 14px rgba(124,58,237,0.45);
-}
-.stButton > button, .stButton > button p, .stDownloadButton > button, .stDownloadButton > button p { color: #ffffff !important; }
-.stButton > button:hover { transform: scale(1.05); }
-
-/* Chat */
-[data-testid="stChatMessage"] { background: #ffffff; border: 1px solid #c4b5fd; border-radius: 14px; }
-</style>
-""", unsafe_allow_html=True)
-
 def hero(title, sub):
-    st.markdown(f'<div class="hero"><h1>{title}</h1><p>{sub}</p></div>', unsafe_allow_html=True)
+    st.title(title)
+    st.caption(sub)
 
 # ---------- DATA + MODEL ----------
 @st.cache_data
@@ -106,7 +54,7 @@ st.sidebar.title("🚦 Street Coders")
 st.sidebar.caption("Mohit Verma & Saquib Kausar (CSE AI)")
 page = st.sidebar.radio("Menu", ["🏠 Historical Data", "🔮 Traffic Predictor",
                                  "🚨 Emergency Dashboard", "💬 Chatbot"])
-st.sidebar.markdown(f'<div class="side-card">🤖 Model accuracy (R²): <b>{score:.3f}</b></div>', unsafe_allow_html=True)
+st.sidebar.info(f"Model accuracy (R²): {score:.3f}")
 
 # ---------- PAGE 1 ----------
 if page == "🏠 Historical Data":
